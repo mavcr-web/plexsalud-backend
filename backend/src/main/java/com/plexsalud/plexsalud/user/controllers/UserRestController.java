@@ -8,6 +8,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,6 +20,7 @@ import com.plexsalud.plexsalud.user.services.UserService;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.annotation.security.PermitAll;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -47,13 +49,13 @@ public class UserRestController {
 
         ResponseCookie cookie = ResponseCookie.from("token", "valentin" + username + password + "")
                 .path("/")
-                // .domain("localhost") // asegúrate que sea el mismo dominio que el frontend
+                .domain("plexsalud") // asegúrate que sea el mismo dominio que el frontend
                 .httpOnly(true)
                 .build();
 
         return ResponseEntity.status(HttpStatus.FOUND)
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
-                .location(URI.create("http://localhost:3000/src/index.php"))
+                .location(URI.create("http://plexsalud:3000/src/index.php"))
                 .build();
 
         // URI redirectUri = URI.create("http://localhost/api/v1/users/" + username +
@@ -73,13 +75,13 @@ public class UserRestController {
                     c += cookie.getName();
                     System.out.println(c);
                     return ResponseEntity.status(HttpStatus.FOUND)
-                            .location(URI.create("http://localhost:3000/src/protected.php?token=" + c))
+                            .location(URI.create("http://plexsalud:3000/src/protected.php?token=" + c))
                             .build();
                 }
             }
         }
         return ResponseEntity.status(HttpStatus.FOUND)
-                .location(URI.create("http://localhost:3000/src/logout.php"))
+                .location(URI.create("http://plexsalud:3000/src/logout.php"))
                 .build();
 
     }
